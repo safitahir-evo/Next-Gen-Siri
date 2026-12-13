@@ -1,10 +1,10 @@
 #import "SAIPrefs.h"
-#define DOMAIN CFSTR("com.siriai.prefs")
+#define SAI_DOMAIN CFSTR("com.siriai.prefs")
 
 @implementation SAIPrefs
 + (id)get:(NSString *)key {
-    CFPreferencesAppSynchronize(DOMAIN);
-    return CFBridgingRelease(CFPreferencesCopyAppValue((__bridge CFStringRef)key, DOMAIN));
+    CFPreferencesAppSynchronize(SAI_DOMAIN);
+    return CFBridgingRelease(CFPreferencesCopyAppValue((__bridge CFStringRef)key, SAI_DOMAIN));
 }
 + (BOOL)bool:(NSString *)key def:(BOOL)d { id v = [self get:key]; return v ? [v boolValue] : d; }
 + (double)num:(NSString *)key def:(double)d { id v = [self get:key]; return v ? [v doubleValue] : d; }
