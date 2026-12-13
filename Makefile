@@ -1,10 +1,18 @@
+ifeq ($(SCHEME),rootless)
+export THEOS_PACKAGE_SCHEME = rootless
+endif
+
+ARCHS = arm64 arm64e
+TARGET = iphone:clang:latest:15.0
+INSTALL_TARGET_PROCESSES = SiriViewService SpringBoard
+
 include $(THEOS)/makefiles/common.mk
 
-BUNDLE_NAME = SiriAIPrefs
-SiriAIPrefs_FILES = SAIRootListController.m
-SiriAIPrefs_FRAMEWORKS = UIKit
-SiriAIPrefs_PRIVATE_FRAMEWORKS = Preferences
-SiriAIPrefs_INSTALL_PATH = /Library/PreferenceBundles
-SiriAIPrefs_CFLAGS = -fobjc-arc
+TWEAK_NAME = SiriAI
+SiriAI_FILES = Tweak.x SAIPrefs.m SAIAIClient.m SAIBridge.m
+SiriAI_FRAMEWORKS = Foundation UIKit
+SiriAI_CFLAGS = -fobjc-arc -Wno-deprecated-declarations
 
-include $(THEOS_MAKE_PATH)/bundle.mk
+include $(THEOS_MAKE_PATH)/tweak.mk
+SUBPROJECTS += siriaiprefs
+include $(THEOS_MAKE_PATH)/aggregate.mk
