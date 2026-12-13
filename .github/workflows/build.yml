@@ -1,0 +1,23 @@
+name: Build SiriAI
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-14
+    strategy:
+      matrix:
+        scheme: [rootless, rootful]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: brew install ldid dpkg make
+      - name: Set up Theos
+        uses: Randomblock1/theos-action@v1
+      - name: Build
+        run: gmake package FINALPACKAGE=1 SCHEME=${{ matrix.scheme }}
+      - name: Upload .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: SiriAI-${{ matrix.scheme }}
+          path: packages/*.deb
