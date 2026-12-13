@@ -1,0 +1,9 @@
+Package: com.siriai.tweak
+Name: SiriAI
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Replace Siri's brain with Claude, ChatGPT or Gemini, in Siri's look and voice.
+Maintainer: You
+Author: You
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
